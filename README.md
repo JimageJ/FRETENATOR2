@@ -46,8 +46,8 @@ Install FRETENATOR and dependencies by activating their update sites:
 
   * Results Table:    ◦ Includes the ratiometric calculation (emission ratio) your channel quantifications, and x, y, z positions. This can be saved as a .csv and then analysed in python, R or excel.
   * Label map:    ◦ An image in which every nucleus is given a value that corresponds to the “label” in the results table.
-  * Emission ratio map:    ◦ An image in which every nucleus is given the value of it’s emission ratio
-  * Average Z projected emission ratio map:    ◦ An average Z projection of the emission ratio map
+  * Emission ratio map:    ◦ An image in which every nucleus is given the value of it’s emission ratio, or in pixel by pixel mode each segmented pixel displays it's emission ratio. Background is set to NaN.
+  * Average Z projected emission ratio map:    ◦ An average Z projection of the emission ratio map. Background is set to NaN.
   * Nearest point emission ratio map:    ◦ A nearest point projection of the emission ratio map, with outlines added between the nuclei NB: the scale of this image is different to the original image and other images, allowing thin outlines to be drawn.
   * Log:     ◦ Details of the image file and exact analysis settings used to keep with your metadata. Savable as a .txt file
 
@@ -101,7 +101,7 @@ https://www.youtube.com/watch?v=EKXR4z5g8Pg
 
 An object classifier can be trained directly from an individual label map and label preview image from the _FN2 ROI Labeller_. To train a classifier on more than one image, please use the separate _FN2 Label map to training data_ and _FN2 Train label classifier_ plugins.
 
-  * Fully annotate your image using manual methods.
+  * Annotate your image using manual methods. Set any objects you don't want to include in training to Label 10.
   * Click the 'Train classifier from this image' button. Wait a few seconds - generating initial training data can take up to a minute.
   * Select the folder where you would like the training data and classifier saved.
   * Choose all the parameters you would like the classifier trained on - if you're not sure what this means, just try the defaults!
@@ -136,7 +136,7 @@ Training a classifier on a single image can be done from the _FN2 ROI Labeller_ 
 
 To train a model, the training data from _Label maps_ and the annotated output of the _ROI Labeller_ must be generated and saved in the folder for model training. Training data from mutliple images can be saved to the same folder and will all be used in classifer training.
 
-  * Fully annotate your image using manual methods and have both images open in Fiji.
+  * Fully annotate your image using manual methods and have both images open in Fiji.  Set any objects you don't want to include in training to Label 10.
   * Use the  _FN2 Label map to training data_ plugin.
   * Select the label map and ROI map.
   * Training data will be generated. This can take up to a minute.
@@ -150,7 +150,7 @@ To train a model, the training data from _Label maps_ and the annotated output o
      1. A _date_classifier.model_ that contains the classifier which must be reloaded to apply the classifier to other images.
      2. A _date_classifier_fileheaders.json_ that contains the chosen parameter headings which must be reloaded to apply the classifier to other images.
 
-**Applying pretrained classifiers (alpha functionality)**
+**Applying pretrained classifiers (beta functionality)**
 
 Existing object classifiers can be applied directly to individual label maps and FRETENATOR results tables using the _FN2 Apply Weka to labels_. This version is compatible with timecourse images. To apply a classifier:
 
