@@ -108,12 +108,14 @@ def convertTableToInstances(rt2):
 	sample=[]
 	for i in range(rt2.size()):
 		sample=[]
-		for j in rt2headingsList:
-			sample.append(rt2.getValue(j, i))
-		samples.append(array(sample,'d'))
+		if rt2.getValue(rt2headingsList[-1],i) <10 :
+			for j in rt2headingsList:
+				sample.append(rt2.getValue(j, i))
 
-	print len(attributes)
-	print n_attributes
+			samples.append(array(sample,'d'))
+		#print sample
+	#print len(attributes)
+	#print n_attributes
 	input_data = Instances("training", attributes, len(samples))
 	input_data.setClassIndex(len(attributes) -1) # the last one is the class
 	for vector in samples:
@@ -164,6 +166,7 @@ if __name__ == "__main__":
 	rt2= filteredResultsTable(rt, columnChoices)
 	#rt2.show('filtered')
 	training_data, attributes= convertTableToInstances(rt2)
+	print len(training_data)
 	date= datetime.now().strftime("%Y-%m-%d-%H.%M")
 	#clij2.trainWekaFromTable(rt2, 'LABEL_ID', filePath + "/" + date + " classifier.model", 500, 10,10)
 
