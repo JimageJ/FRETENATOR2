@@ -14,7 +14,8 @@ New FRETENATOR2.5 implemented features:
   * Help button linking to tutorials (this github readme)
   * Replaced default 'Max projection' with 'Average projection'
   * 32 bit emission ratio image outputs (no 1000X multiplied 16 bit images) with background now assigned as NaN allowing manual ROI quantification
-  * Improved pixel by pixel processing - Z projections will be an average projection of the ratioed 3D image rather than Z sum projections ratioed 
+  * Improved pixel by pixel processing - Z projections will be an average projection of the ratioed 3D image rather than Z sum projections ratioed
+  * Automatic channel alignment (3D translation only) 
   * Quickload segmentation settings buttons
   * Bug fixes
   * Separate 'Segment and intensity' plugin implementation to quantify the intensity of each channel for every ROI.
