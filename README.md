@@ -1,4 +1,4 @@
-# FRETENATOR2- Comprehensive segmenation and ratiometric analysis
+# FRETENATOR2- Comprehensive segmentation and ratiometric analysis
 
 Fiji plugins for segmentation, object classification, ratiometric analysis and intensiometric analysis. Includes a live updating GUI interface, a headless mode, a batch mode, object labelling, object classifier training and application and Trackmate 7 integration. This is under active development (as of 2026).
 
